@@ -3,32 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0d0e">
+<meta name="theme-color" content="#07090a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LurkD">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="10-icon-192.png">
+<link rel="icon" href="10-icon-192.png" type="image/png">
 <title>LurkD</title>
 <meta name="description" content="LurkD: hide and seek with your friends in the real street, played from the browser.">
 <style>
-:root{--bg:#0a0d0e;--sur:#121a1c;--line:#243133;--ink:#e9f2ef;--dim:#8ea3a0;--acc:#3ddc97;--hot:#ff4d5e;--amber:#ffc857}
+:root{--bg:#07090a;--sur:#101719;--sur2:#162023;--line:#223033;--ink:#eef6f3;--dim:#8ba3a0;
+  --acc:#3df2a5;--acc2:#15c98a;--hot:#ff4257;--amber:#ffc857;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:560px;margin:0 auto;padding:26px 20px 40px}
-.brand{display:flex;align-items:baseline;gap:2px;margin:8px 0 6px}
-.brand h1{margin:0;font-size:46px;font-weight:800;letter-spacing:-1.5px;line-height:1}
-.brand h1 b{color:var(--acc)}
-.tag{margin:0 0 22px;color:var(--dim);font-size:16px}
-.lead{font-size:19px;margin:0 0 22px;line-height:1.5}
-.card{background:var(--sur);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px}
-.card h2{margin:0 0 12px;font-size:14px;color:var(--dim);font-weight:600;letter-spacing:.2px}
-ul{margin:0;padding:0 0 0 18px;list-style:none}
-li{position:relative;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-li:last-child{border-bottom:0}
-li:before{content:"";position:absolute;left:-14px;top:18px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
-li b{color:var(--acc);font-weight:700}
-.play{display:block;text-align:center;background:var(--acc);color:#04231a;text-decoration:none;font-weight:800;font-size:19px;padding:18px;border-radius:14px;margin:22px 0 10px}
-.play:active{transform:scale(.99)}
-.note{color:var(--dim);font-size:13px;line-height:1.65;margin:0 0 10px}
-.warn{color:#d9a08a}
-.foot{margin-top:26px;color:#5f7370;font-size:12px;text-align:center}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Tahoma,Arial,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(60% 40% at 82% -6%,rgba(61,242,165,.18),transparent 70%),
+    radial-gradient(50% 34% at 6% 6%,rgba(255,66,87,.10),transparent 70%),
+    radial-gradient(90% 50% at 50% 112%,rgba(21,201,138,.10),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:30px 20px 44px}
+.brand{display:flex;align-items:baseline;margin:6px 0 2px;animation:in .5s var(--ease) both}
+.brand h1{margin:0;font-size:clamp(46px,15vw,66px);font-weight:850;letter-spacing:-.045em;line-height:.9}
+.brand h1 b{color:var(--acc);text-shadow:0 0 44px rgba(61,242,165,.5)}
+.tag{margin:12px 0 0;color:var(--dim);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+  animation:in .5s var(--ease) .05s both}
+.lead{font-size:19px;margin:20px 0 0;line-height:1.5;animation:in .5s var(--ease) .1s both}
+.lead b{color:var(--acc);font-weight:700}
+a.play{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
+  background:linear-gradient(180deg,#4ffcb0,var(--acc2));color:#032a1d;font-weight:850;font-size:20px;
+  padding:19px;border-radius:16px;margin:24px 0 10px;letter-spacing:-.01em;
+  box-shadow:0 18px 40px -16px rgba(61,242,165,.65),0 1px 0 rgba(255,255,255,.4) inset;
+  transition:transform .14s var(--ease),box-shadow .2s var(--ease);animation:in .5s var(--ease) .15s both}
+a.play:active{transform:scale(.975);box-shadow:0 8px 20px -14px rgba(61,242,165,.7)}
+a.play span{transition:transform .2s var(--ease)}
+a.play:hover span{transform:translateX(4px)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0)),var(--sur);
+  border:1px solid var(--line);border-radius:20px;padding:20px;margin:18px 0 0;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 50px -34px #000;animation:in .5s var(--ease) .2s both}
+.card h2{margin:0 0 14px;font-size:11px;color:var(--dim);font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:11px 0 11px 40px;border-bottom:1px solid var(--line);font-size:15.5px}
+ol.steps li:last-child{border-bottom:0;padding-bottom:0}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:11px;width:24px;height:24px;border-radius:8px;
+  background:rgba(61,242,165,.12);border:1px solid rgba(61,242,165,.3);color:var(--acc);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+ol.steps b{color:var(--acc);font-weight:700}
+.limits{display:grid;gap:10px;margin:18px 0 0}
+.limit{background:var(--sur2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:14px;color:#cfdcda}
+.limit b{display:block;color:var(--ink);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
+.limit.warn{border-color:rgba(255,200,87,.28);background:rgba(255,200,87,.06)}
+.limit.warn b{color:var(--amber)}
+.foot{margin-top:26px;color:#5f7370;font-size:12px;text-align:center;letter-spacing:.04em}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -36,11 +66,13 @@ li b{color:var(--acc);font-weight:700}
   <div class="brand"><h1>Lurk<b>D</b></h1></div>
   <p class="tag">Hide. Run. Get caught.</p>
 
-  <p class="lead">A hide and seek game in the real street, played from the browser with your friends. One player is the hunter, everyone else hides, and the phone is the map.</p>
+  <p class="lead">A hide and seek game in the <b>real street</b>, played from the browser with your friends. One player hunts, everyone else hides, and the phone is the map.</p>
+
+  <a class="play" href="game.html">Play <span>&rarr;</span></a>
 
   <div class="card">
     <h2>How a round works</h2>
-    <ul>
+    <ol class="steps">
       <li>One player creates a game and gets a six-character code. Everyone else joins with it.</li>
       <li>The game starts and one player is picked at random as the <b>hunter</b>. Everyone else <b>hides</b>.</li>
       <li>The hiders run off during the hide phase while the hunter waits on a locked screen.</li>
@@ -49,15 +81,21 @@ li b{color:var(--acc);font-weight:700}
       <li>Ten seconds before each reveal the hiders get a warning so they can run.</li>
       <li>A catch needs the hunter to pick a name and the hider to confirm on their own phone, with the two phones close together.</li>
       <li>The hunter wins by catching everyone. The hiders win if the clock runs out.</li>
-    </ul>
+    </ol>
   </div>
 
-  <p class="note warn">Watch out for cars and private property. This is a game in the real street, so do not run anywhere dangerous, and if you feel unsafe press Get me out and stop.</p>
-  <p class="note">The page has to stay open and the screen on for the whole game, because a browser cannot track you while it is locked. That is a limit of the browser, not a choice.</p>
-  <p class="note">Your location is only sent during the reveal seconds and the warning before them. The rest of the time your phone stays quiet.</p>
+  <div class="limits">
+    <div class="limit warn"><b>Read this first</b>Watch out for cars and private property. This is a game in the real street, so do not run anywhere dangerous. If you feel unsafe, press Get me out and stop.</div>
+    <div class="limit"><b>Screen on</b>The page has to stay open and the screen on for the whole game, because a browser cannot track you while it is locked. That is a limit of the browser, not a choice.</div>
+    <div class="limit"><b>Privacy</b>Your location is only sent during the reveal seconds and the warning before them. The rest of the time your phone stays quiet.</div>
+  </div>
 
-  <a class="play" href="game.html">Play</a>
   <p class="foot">LurkD &middot; a browser game, no download, no account</p>
 </div>
+<script>
+if ('serviceWorker' in navigator) {
+  addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
 </body>
 </html>

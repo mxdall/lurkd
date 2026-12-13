@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0d0e">
 <title>LurkD</title>
-<meta name="description" content="LurkD: استخبى واتمسك مع صحابك في الشارع الحقيقي، من المتصفح.">
+<meta name="description" content="LurkD: hide and seek with your friends in the real street, played from the browser.">
 <style>
 :root{--bg:#0a0d0e;--sur:#121a1c;--line:#243133;--ink:#e9f2ef;--dim:#8ea3a0;--acc:#3ddc97;--hot:#ff4d5e;--amber:#ffc857}
 *{box-sizing:border-box}
@@ -19,10 +19,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,
 .lead{font-size:19px;margin:0 0 22px;line-height:1.5}
 .card{background:var(--sur);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px}
 .card h2{margin:0 0 12px;font-size:14px;color:var(--dim);font-weight:600;letter-spacing:.2px}
-ul{margin:0;padding:0 18px 0 0;list-style:none}
+ul{margin:0;padding:0 0 0 18px;list-style:none}
 li{position:relative;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 li:last-child{border-bottom:0}
-li:before{content:"";position:absolute;right:-14px;top:18px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+li:before{content:"";position:absolute;left:-14px;top:18px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
 li b{color:var(--acc);font-weight:700}
 .play{display:block;text-align:center;background:var(--acc);color:#04231a;text-decoration:none;font-weight:800;font-size:19px;padding:18px;border-radius:14px;margin:22px 0 10px}
 .play:active{transform:scale(.99)}
@@ -34,30 +34,30 @@ li b{color:var(--acc);font-weight:700}
 <body>
 <div class="wrap">
   <div class="brand"><h1>Lurk<b>D</b></h1></div>
-  <p class="tag">استخبى. اجري. اتمسك.</p>
+  <p class="tag">Hide. Run. Get caught.</p>
 
-  <p class="lead">جيم استخباء ومطاردة في الشارع الحقيقي، بتلعبوه من المتصفح مع صحابك. واحد بيبقى الهانتر والباقي بيستخبوا، والموبايل هو الخريطة.</p>
+  <p class="lead">A hide and seek game in the real street, played from the browser with your friends. One player is the hunter, everyone else hides, and the phone is the map.</p>
 
   <div class="card">
-    <h2>إزاي بتلعب</h2>
+    <h2>How a round works</h2>
     <ul>
-      <li>واحد يعمل جيم وياخد كود من 6 حروف، والباقي يدخلوا بالكود.</li>
-      <li>الجيم يبدأ، وواحد يتحدد <b>هانتر</b> عشوائي والباقي <b>مختبيين</b>.</li>
-      <li>المختبيين بيهربوا في وقت الاختباء، والهانتر مستني على شاشة مقفولة.</li>
-      <li>لما المطاردة تبدأ، الهانتر شايف مكانه هو بس، والمختبيين شايفينه هو على الخريطة طول الوقت.</li>
-      <li>كل شوية الهانتر يشوف كل المختبيين <b>نقط حقيقية</b> على الخريطة لمدة ثواني، وبعدها النقط تختفي خالص.</li>
-      <li>قبل الظهور بـ10 ثواني المختبيين ياخدوا تحذير عشان يجروا.</li>
-      <li>المسك محتاج الهانتر يختار اسم، والمختبي يأكد من تليفونه، والمسافة لازم تكون قريبة.</li>
-      <li>الهانتر يكسب لو مسك الكل، والمختبيين يكسبوا لو الوقت خلص.</li>
+      <li>One player creates a game and gets a six-character code. Everyone else joins with it.</li>
+      <li>The game starts and one player is picked at random as the <b>hunter</b>. Everyone else <b>hides</b>.</li>
+      <li>The hiders run off during the hide phase while the hunter waits on a locked screen.</li>
+      <li>When the hunt starts the hunter sees only himself, and every hider sees the hunter on the map the whole time.</li>
+      <li>Every couple of minutes the hunter sees every hider as a <b>live dot</b> for a few seconds. Then the dots disappear completely.</li>
+      <li>Ten seconds before each reveal the hiders get a warning so they can run.</li>
+      <li>A catch needs the hunter to pick a name and the hider to confirm on their own phone, with the two phones close together.</li>
+      <li>The hunter wins by catching everyone. The hiders win if the clock runs out.</li>
     </ul>
   </div>
 
-  <p class="note warn">خد بالك من العربيات والأراضي المخصوصة. ده جيم في الشارع الحقيقي، فمتجريش في مكان خطر، ولو حسيت إنك في خطر اضغط «خلصني» واخرج فورًا.</p>
-  <p class="note">الصفحة لازم تفضل مفتوحة والشاشة مولّعة طول الجيم، لأن المتصفح مابيقدرش يتابع موقعك وهو مقفول. ده حد المتصفح، مش اختيار.</p>
-  <p class="note">مكانك مابيتنقلش غير في ثواني الظهور والتحذير اللي قبلها. باقي الوقت تليفونك ساكت.</p>
+  <p class="note warn">Watch out for cars and private property. This is a game in the real street, so do not run anywhere dangerous, and if you feel unsafe press Get me out and stop.</p>
+  <p class="note">The page has to stay open and the screen on for the whole game, because a browser cannot track you while it is locked. That is a limit of the browser, not a choice.</p>
+  <p class="note">Your location is only sent during the reveal seconds and the warning before them. The rest of the time your phone stays quiet.</p>
 
-  <a class="play" href="game.html">ابدأ اللعب</a>
-  <p class="foot">LurkD · جيم من المتصفح، مفيش تحميل ومفيش حساب</p>
+  <a class="play" href="game.html">Play</a>
+  <p class="foot">LurkD &middot; a browser game, no download, no account</p>
 </div>
 </body>
 </html>
